@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>统计报表 - 智能图书管理系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white">
+        <div class="container">
+            <a class="navbar-brand" href="../../index.html">
+                <i class="bi bi-book"></i> 智能图书管理系统
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="adminDashboard.html">后台管理</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="bookManage.html">图书管理</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="userManage.html">用户管理</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="statistics.html">统计报表</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-badge"></i> 管理员
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="../user/profile.html">个人中心</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()">退出登录</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>
+                    <i class="bi bi-bar-chart"></i> 统计报表
+                </h2>
+                <div class="btn-group" role="group">
+                    <input type="radio" class="btn-check" name="period" id="period-day" checked>
+                    <label class="btn btn-outline-primary" for="period-day">按日</label>
+                    
+                    <input type="radio" class="btn-check" name="period" id="period-week">
+                    <label class="btn btn-outline-primary" for="period-week">按周</label>
+                    
+                    <input type="radio" class="btn-check" name="period" id="period-month">
+                    <label class="btn btn-outline-primary" for="period-month">按月</label>
+                    
+                    <input type="radio" class="btn-check" name="period" id="period-year">
+                    <label class="btn btn-outline-primary" for="period-year">按年</label>
+                </div>
+            </div>
+
+            <!-- 借阅趋势图 -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title mb-4">
+                        <i class="bi bi-graph-up"></i> 借阅趋势
+                    </h5>
+                    <div style="height: 300px; background: #f8f9fa; display: flex; align-items: center; justify-content: center; border-radius: 10px;">
+                        <p class="text-muted">图表区域（可集成 Chart.js 或 ECharts）</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 图书分类统计 -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title mb-4">
+                                <i class="bi bi-pie-chart"></i> 图书分类统计
+                            </h5>
+                            <div style="height: 250px; background: #f8f9fa; display: flex; align-items: center; justify-content: center; border-radius: 10px;">
+                                <p class="text-muted">饼图区域</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title mb-4">
+                                <i class="bi bi-people"></i> 用户活跃度统计
+                            </h5>
+                            <div style="height: 250px; background: #f8f9fa; display: flex; align-items: center; justify-content: center; border-radius: 10px;">
+                                <p class="text-muted">柱状图区域</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 热门图书排行 -->
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title mb-4">
+                        <i class="bi bi-trophy"></i> 热门图书TOP10
+                    </h5>
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th width="50">排名</th>
+                                    <th>书名</th>
+                                    <th>作者</th>
+                                    <th>分类</th>
+                                    <th>借阅次数</th>
+                                    <th>借阅率</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge bg-warning">1</span></td>
+                                    <td>Java编程思想</td>
+                                    <td>Bruce Eckel</td>
+                                    <td>计算机</td>
+                                    <td><strong>123</strong></td>
+                                    <td>
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar bg-success" role="progressbar" style="width: 100%">100%</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-secondary">2</span></td>
+                                    <td>深入理解计算机系统</td>
+                                    <td>Randal E. Bryant</td>
+                                    <td>计算机</td>
+                                    <td><strong>98</strong></td>
+                                    <td>
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar bg-info" role="progressbar" style="width: 80%">80%</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-secondary">3</span></td>
+                                    <td>设计模式：可复用面向对象软件的基础</td>
+                                    <td>Gang of Four</td>
+                                    <td>计算机</td>
+                                    <td><strong>87</strong></td>
+                                    <td>
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar bg-info" role="progressbar" style="width: 71%">71%</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-secondary">4</span></td>
+                                    <td>算法导论</td>
+                                    <td>Thomas H. Cormen</td>
+                                    <td>计算机</td>
+                                    <td><strong>76</strong></td>
+                                    <td>
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar bg-info" role="progressbar" style="width: 62%">62%</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-secondary">5</span></td>
+                                    <td>计算机网络</td>
+                                    <td>谢希仁</td>
+                                    <td>计算机</td>
+                                    <td><strong>65</strong></td>
+                                    <td>
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar bg-info" role="progressbar" style="width: 53%">53%</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>智能图书管理系统</h5>
+                    <p class="text-muted">便捷的图书借阅管理平台</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-1">
+                        <a href="#" class="me-3">关于我们</a>
+                        <a href="#" class="me-3">联系方式</a>
+                        <a href="#">帮助中心</a>
+                    </p>
+                    <p class="text-muted mb-0">Copyright © 2024 智能图书管理系统. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../js/main.js"></script>
+    <script>
+        function logout() {
+            if (confirm('确定要退出登录吗？')) {
+                localStorage.removeItem('user');
+                window.location.href = '../../index.html';
+            }
+        }
+    </script>
+</body>
+</html>
+

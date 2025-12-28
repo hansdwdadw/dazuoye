@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 - 智能图书管理系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white">
+        <div class="container">
+            <a class="navbar-brand" href="../../index.html">
+                <i class="bi bi-book"></i> 智能图书管理系统
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../book/bookList.html">图书查询</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../borrow/borrowRecord.html">我的借阅</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle"></i> 用户名
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="profile.html">个人中心</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()">退出登录</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <div class="container">
+            <h2 class="mb-4">
+                <i class="bi bi-person-circle"></i> 个人中心
+            </h2>
+
+            <!-- 标签页 -->
+            <ul class="nav nav-tabs mb-4" id="profileTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="info-tab" data-bs-toggle="tab" data-bs-target="#info" type="button">
+                        个人信息
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="password-tab" data-bs-toggle="tab" data-bs-target="#password" type="button">
+                        修改密码
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="profileTabContent">
+                <!-- 个人信息 -->
+                <div class="tab-pane fade show active" id="info" role="tabpanel">
+                    <div class="form-container">
+                        <form id="profileForm" class="needs-validation" novalidate>
+                            <div class="mb-3">
+                                <label for="username" class="form-label">用户名</label>
+                                <input type="text" class="form-control" id="username" value="user123" readonly>
+                                <small class="text-muted">用户名不可修改</small>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="realName" class="form-label">真实姓名</label>
+                                <input type="text" class="form-control" id="realName" value="张三" required>
+                                <div class="invalid-feedback">
+                                    请输入真实姓名
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">性别</label>
+                                <div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="gender" id="genderMale" value="男" checked>
+                                        <label class="form-check-label" for="genderMale">男</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="gender" id="genderFemale" value="女">
+                                        <label class="form-check-label" for="genderFemale">女</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">电话</label>
+                                <input type="tel" class="form-control" id="phone" value="13800138000" pattern="[0-9]{11}">
+                                <div class="invalid-feedback">
+                                    请输入11位手机号码
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label">邮箱</label>
+                                <input type="email" class="form-control" id="email" value="user@example.com">
+                                <div class="invalid-feedback">
+                                    请输入有效的邮箱地址
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">注册时间</label>
+                                <input type="text" class="form-control" value="2024-01-01" readonly>
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-save"></i> 保存修改
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- 修改密码 -->
+                <div class="tab-pane fade" id="password" role="tabpanel">
+                    <div class="form-container">
+                        <form id="passwordForm" class="needs-validation" novalidate>
+                            <div class="mb-3">
+                                <label for="oldPassword" class="form-label">原密码</label>
+                                <input type="password" class="form-control" id="oldPassword" required>
+                                <div class="invalid-feedback">
+                                    请输入原密码
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="newPassword" class="form-label">新密码</label>
+                                <input type="password" class="form-control" id="newPassword" required minlength="6">
+                                <div class="invalid-feedback">
+                                    密码至少6个字符
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="confirmNewPassword" class="form-label">确认新密码</label>
+                                <input type="password" class="form-control" id="confirmNewPassword" required>
+                                <div class="invalid-feedback">
+                                    两次输入的密码不一致
+                                </div>
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-key"></i> 修改密码
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>智能图书管理系统</h5>
+                    <p class="text-muted">便捷的图书借阅管理平台</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-1">
+                        <a href="#" class="me-3">关于我们</a>
+                        <a href="#" class="me-3">联系方式</a>
+                        <a href="#">帮助中心</a>
+                    </p>
+                    <p class="text-muted mb-0">Copyright © 2024 智能图书管理系统. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../js/main.js"></script>
+    <script>
+        // 确认密码验证
+        document.getElementById('confirmNewPassword').addEventListener('input', function() {
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = this.value;
+            
+            if (newPassword !== confirmPassword) {
+                this.setCustomValidity('两次输入的密码不一致');
+            } else {
+                this.setCustomValidity('');
+            }
+        });
+
+        // 个人信息表单提交
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (this.checkValidity()) {
+                alert('个人信息修改成功！');
+            }
+        });
+
+        // 密码修改表单提交
+        document.getElementById('passwordForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (this.checkValidity()) {
+                alert('密码修改成功！请重新登录');
+                logout();
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem('user');
+            window.location.href = '../../index.html';
+        }
+    </script>
+</body>
+</html>
+

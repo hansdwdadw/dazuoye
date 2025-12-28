@@ -1,0 +1,11 @@
+<svg width="300" height="400" xmlns="http://www.w3.org/2000/svg">
+  <rect width="300" height="400" fill="#e9ecef"/>
+  <rect x="30" y="45" width="240" height="310" fill="#ffffff" stroke="#dee2e6" stroke-width="3"/>
+  <line x1="45" y1="75" x2="255" y2="75" stroke="#6c757d" stroke-width="3"/>
+  <line x1="45" y1="105" x2="225" y2="105" stroke="#adb5bd" stroke-width="2"/>
+  <line x1="45" y1="135" x2="240" y2="135" stroke="#adb5bd" stroke-width="2"/>
+  <line x1="45" y1="165" x2="210" y2="165" stroke="#adb5bd" stroke-width="2"/>
+  <circle cx="150" cy="225" r="45" fill="#007bff" opacity="0.3"/>
+  <text x="150" y="300" font-family="Arial, sans-serif" font-size="20" fill="#6c757d" text-anchor="middle">图书封面</text>
+</svg>
+

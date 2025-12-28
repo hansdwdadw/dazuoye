@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>资源测试页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .test-item {
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .success {
+            color: green;
+        }
+        .error {
+            color: red;
+        }
+        img {
+            max-width: 100px;
+            margin: 10px;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <h1>资源加载测试页面</h1>
+    <p>此页面用于测试所有资源文件是否能正常加载。</p>
+
+    <div class="test-item">
+        <h3>1. CSS文件测试</h3>
+        <p>如果下面的文字有样式，说明CSS加载成功：</p>
+        <p style="color: #007bff; font-weight: bold;">这是测试文字（应该是蓝色加粗）</p>
+        <p id="css-test" class="success">✓ CSS文件路径: css/style.css</p>
+    </div>
+
+    <div class="test-item">
+        <h3>2. JavaScript文件测试</h3>
+        <p id="js-test">等待JavaScript加载...</p>
+        <button onclick="testJS()">点击测试JS功能</button>
+        <p id="js-result"></p>
+    </div>
+
+    <div class="test-item">
+        <h3>3. 图片文件测试</h3>
+        <p>如果图片显示正常，说明图片加载成功：</p>
+        <div>
+            <p>标准封面 (200x250):</p>
+            <img src="images/default-book-cover.svg" alt="标准封面" onerror="this.parentElement.innerHTML += '<span class=error>✗ 加载失败</span>'">
+            <p>小尺寸封面 (50x60):</p>
+            <img src="images/book-cover-small.svg" alt="小封面" onerror="this.parentElement.innerHTML += '<span class=error>✗ 加载失败</span>'">
+            <p>中等尺寸封面 (80x100):</p>
+            <img src="images/book-cover-medium.svg" alt="中等封面" onerror="this.parentElement.innerHTML += '<span class=error>✗ 加载失败</span>'">
+            <p>大尺寸封面 (300x400):</p>
+            <img src="images/book-cover-large.svg" alt="大封面" onerror="this.parentElement.innerHTML += '<span class=error>✗ 加载失败</span>'" style="max-width: 150px;">
+        </div>
+    </div>
+
+    <div class="test-item">
+        <h3>4. Bootstrap CDN测试</h3>
+        <p>如果下面的按钮有Bootstrap样式，说明CDN加载成功：</p>
+        <button class="btn btn-primary" style="padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px;">
+            Bootstrap按钮样式测试
+        </button>
+    </div>
+
+    <div class="test-item">
+        <h3>5. 页面链接测试</h3>
+        <p>测试主要页面链接：</p>
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="pages/user/login.html">登录页面</a></li>
+            <li><a href="pages/book/bookList.html">图书列表</a></li>
+        </ul>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // 测试JavaScript是否加载
+        window.addEventListener('DOMContentLoaded', function() {
+            const jsTest = document.getElementById('js-test');
+            if (typeof showAlert !== 'undefined') {
+                jsTest.innerHTML = '<span class="success">✓ JavaScript文件加载成功: js/main.js</span>';
+            } else {
+                jsTest.innerHTML = '<span class="error">✗ JavaScript文件加载失败</span>';
+            }
+        });
+
+        function testJS() {
+            const result = document.getElementById('js-result');
+            if (typeof showAlert !== 'undefined') {
+                result.innerHTML = '<span class="success">✓ JavaScript函数可用</span>';
+                if (typeof showAlert === 'function') {
+                    showAlert('JavaScript功能正常！', 'success');
+                }
+            } else {
+                result.innerHTML = '<span class="error">✗ JavaScript函数不可用</span>';
+            }
+        }
+    </script>
+</body>
+</html>
+

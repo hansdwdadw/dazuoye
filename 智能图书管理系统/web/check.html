@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>资源检查页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .check-item {
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+        .loading {
+            color: orange;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        #results {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>资源文件检查工具</h1>
+    <p>此页面用于检查所有资源文件是否能正常加载。</p>
+    
+    <button onclick="checkAll()">检查所有资源</button>
+    <button onclick="location.href='index.html'">返回首页</button>
+    
+    <div id="results"></div>
+
+    <script>
+        const resources = [
+            { name: 'CSS样式文件', url: 'css/style.css', type: 'css' },
+            { name: 'JavaScript文件', url: 'js/main.js', type: 'js' },
+            { name: '标准图书封面', url: 'images/default-book-cover.svg', type: 'image' },
+            { name: '小尺寸封面', url: 'images/book-cover-small.svg', type: 'image' },
+            { name: '中等尺寸封面', url: 'images/book-cover-medium.svg', type: 'image' },
+            { name: '大尺寸封面', url: 'images/book-cover-large.svg', type: 'image' },
+            { name: '首页', url: 'index.html', type: 'page' },
+            { name: '登录页面', url: 'pages/user/login.html', type: 'page' },
+            { name: '图书列表', url: 'pages/book/bookList.html', type: 'page' }
+        ];
+
+        function checkResource(resource) {
+            return new Promise((resolve) => {
+                const startTime = Date.now();
+                
+                if (resource.type === 'css' || resource.type === 'js') {
+                    // 对于CSS和JS，创建link或script标签
+                    const element = resource.type === 'css' 
+                        ? document.createElement('link')
+                        : document.createElement('script');
+                    
+                    element.onload = () => {
+                        resolve({
+                            success: true,
+                            time: Date.now() - startTime,
+                            size: 'N/A'
+                        });
+                    };
+                    
+                    element.onerror = () => {
+                        resolve({
+                            success: false,
+                            time: Date.now() - startTime,
+                            error: '加载失败'
+                        });
+                    };
+                    
+                    if (resource.type === 'css') {
+                        element.rel = 'stylesheet';
+                        element.href = resource.url;
+                    } else {
+                        element.src = resource.url;
+                    }
+                    
+                    document.head.appendChild(element);
+                } else {
+                    // 对于图片和页面，使用fetch
+                    fetch(resource.url, { method: 'HEAD' })
+                        .then(response => {
+                            if (response.ok) {
+                                resolve({
+                                    success: true,
+                                    time: Date.now() - startTime,
+                                    status: response.status,
+                                    size: response.headers.get('content-length') || 'N/A'
+                                });
+                            } else {
+                                resolve({
+                                    success: false,
+                                    time: Date.now() - startTime,
+                                    status: response.status,
+                                    error: `HTTP ${response.status}`
+                                });
+                            }
+                        })
+                        .catch(error => {
+                            resolve({
+                                success: false,
+                                time: Date.now() - startTime,
+                                error: error.message
+                            });
+                        });
+                }
+            });
+        }
+
+        async function checkAll() {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '<h2>检查结果：</h2>';
+            
+            let successCount = 0;
+            let failCount = 0;
+            
+            for (const resource of resources) {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'check-item';
+                itemDiv.innerHTML = `<span class="loading">检查中: ${resource.name} (${resource.url})...</span>`;
+                resultsDiv.appendChild(itemDiv);
+                
+                const result = await checkResource(resource);
+                
+                if (result.success) {
+                    itemDiv.innerHTML = `<span class="success">✓ ${resource.name}</span> - ${resource.url} (${result.time}ms)`;
+                    successCount++;
+                } else {
+                    itemDiv.innerHTML = `<span class="error">✗ ${resource.name}</span> - ${resource.url} - 错误: ${result.error || '未知错误'}`;
+                    failCount++;
+                }
+            }
+            
+            const summary = document.createElement('div');
+            summary.className = 'check-item';
+            summary.style.marginTop = '20px';
+            summary.style.fontSize = '18px';
+            summary.innerHTML = `
+                <strong>检查完成！</strong><br>
+                成功: <span class="success">${successCount}</span> | 
+                失败: <span class="error">${failCount}</span>
+            `;
+            resultsDiv.appendChild(summary);
+        }
+
+        // 页面加载时自动检查
+        window.addEventListener('load', () => {
+            setTimeout(checkAll, 500);
+        });
+    </script>
+</body>
+</html>
+

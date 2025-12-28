@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图书详情 - 智能图书管理系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white">
+        <div class="container">
+            <a class="navbar-brand" href="../../index.html">
+                <i class="bi bi-book"></i> 智能图书管理系统
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="bookList.html">图书查询</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../user/login.html">登录</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <div class="container">
+            <div class="mb-3">
+                <a href="bookList.html" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left"></i> 返回列表
+                </a>
+            </div>
+
+            <div class="book-detail-container">
+                <div class="row">
+                    <!-- 图书封面 -->
+                    <div class="col-md-4 text-center">
+                        <img src="../../images/book-cover-large.svg" 
+                             class="book-cover-large" alt="图书封面">
+                    </div>
+
+                    <!-- 图书信息 -->
+                    <div class="col-md-8">
+                        <div class="book-info">
+                            <h2>Java编程思想</h2>
+                            
+                            <div class="book-info-item">
+                                <label>ISBN：</label>
+                                <span>978-7-111-12345-6</span>
+                            </div>
+                            
+                            <div class="book-info-item">
+                                <label>作者：</label>
+                                <span>Bruce Eckel</span>
+                            </div>
+                            
+                            <div class="book-info-item">
+                                <label>出版社：</label>
+                                <span>机械工业出版社</span>
+                            </div>
+                            
+                            <div class="book-info-item">
+                                <label>出版日期：</label>
+                                <span>2020-01-01</span>
+                            </div>
+                            
+                            <div class="book-info-item">
+                                <label>分类：</label>
+                                <span>计算机</span>
+                            </div>
+                            
+                            <div class="book-info-item">
+                                <label>价格：</label>
+                                <span class="text-danger fw-bold">¥128.00</span>
+                            </div>
+                            
+                            <div class="book-info-item">
+                                <label>库存状态：</label>
+                                <span class="stock-available">可借 (5本)</span>
+                            </div>
+
+                            <div class="mt-4 action-buttons">
+                                <button class="btn btn-primary btn-lg me-2" onclick="borrowBook()">
+                                    <i class="bi bi-bookmark-plus"></i> 立即借阅
+                                </button>
+                                <button class="btn btn-outline-secondary btn-lg">
+                                    <i class="bi bi-heart"></i> 收藏
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图书简介 -->
+                <div class="row mt-5">
+                    <div class="col-12">
+                        <h4>图书简介</h4>
+                        <hr>
+                        <p class="text-muted" style="line-height: 1.8;">
+                            《Java编程思想》是一本经典的Java编程教材，全面深入地介绍了Java语言的核心概念和编程思想。
+                            本书从基础语法到高级特性，从面向对象编程到设计模式，系统地讲解了Java编程的各个方面。
+                            适合Java初学者和有一定基础的开发者阅读，是学习Java编程的必读书籍。
+                        </p>
+                        <p class="text-muted" style="line-height: 1.8;">
+                            本书内容详实，示例丰富，通过大量的代码示例帮助读者理解Java编程的精髓。
+                            无论是想深入学习Java语言，还是想提高编程技能，本书都是不可多得的优秀教材。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>智能图书管理系统</h5>
+                    <p class="text-muted">便捷的图书借阅管理平台</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-1">
+                        <a href="#" class="me-3">关于我们</a>
+                        <a href="#" class="me-3">联系方式</a>
+                        <a href="#">帮助中心</a>
+                    </p>
+                    <p class="text-muted mb-0">Copyright © 2024 智能图书管理系统. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../js/main.js"></script>
+    <script>
+        function borrowBook() {
+            // 检查是否登录
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+            if (!user) {
+                if (confirm('请先登录才能借阅图书，是否前往登录页面？')) {
+                    window.location.href = '../user/login.html';
+                }
+                return;
+            }
+            
+            // 跳转到借阅确认页面
+            window.location.href = '../borrow/borrowConfirm.html?bookId=1';
+        }
+    </script>
+</body>
+</html>
+

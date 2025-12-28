@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理员后台 - 智能图书管理系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white">
+        <div class="container">
+            <a class="navbar-brand" href="../../index.html">
+                <i class="bi bi-book"></i> 智能图书管理系统
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="adminDashboard.html">后台管理</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="bookManage.html">图书管理</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="userManage.html">用户管理</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="statistics.html">统计报表</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-badge"></i> 管理员
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="../user/profile.html">个人中心</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()">退出登录</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <div class="container">
+            <h2 class="mb-4">
+                <i class="bi bi-speedometer2"></i> 管理员后台
+            </h2>
+
+            <!-- 统计卡片 -->
+            <div class="row mb-4">
+                <div class="col-md-4 mb-3">
+                    <div class="stat-card primary">
+                        <div class="stat-label">总图书数</div>
+                        <div class="stat-number">1,234</div>
+                        <div class="stat-label">
+                            <i class="bi bi-arrow-up"></i> 较上月 +5%
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="stat-card success">
+                        <div class="stat-label">总用户数</div>
+                        <div class="stat-number">567</div>
+                        <div class="stat-label">
+                            <i class="bi bi-arrow-up"></i> 较上月 +3%
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="stat-card info">
+                        <div class="stat-label">当前借阅</div>
+                        <div class="stat-number">89</div>
+                        <div class="stat-label">
+                            <i class="bi bi-arrow-down"></i> 较上月 -2%
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-4 mb-3">
+                    <div class="stat-card warning">
+                        <div class="stat-label">逾期记录</div>
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">
+                            <i class="bi bi-exclamation-triangle"></i> 需处理
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="stat-card primary">
+                        <div class="stat-label">今日借阅</div>
+                        <div class="stat-number">45</div>
+                        <div class="stat-label">
+                            <i class="bi bi-calendar-day"></i> 今日新增
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="stat-card success">
+                        <div class="stat-label">今日归还</div>
+                        <div class="stat-number">38</div>
+                        <div class="stat-label">
+                            <i class="bi bi-calendar-check"></i> 今日完成
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 快捷操作 -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title mb-4">
+                        <i class="bi bi-lightning-charge"></i> 快捷操作
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <a href="bookAdd.html" class="btn btn-primary w-100">
+                                <i class="bi bi-plus-circle"></i><br>
+                                添加图书
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="bookManage.html" class="btn btn-success w-100">
+                                <i class="bi bi-book"></i><br>
+                                图书管理
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="userManage.html" class="btn btn-info w-100">
+                                <i class="bi bi-people"></i><br>
+                                用户管理
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="statistics.html" class="btn btn-warning w-100">
+                                <i class="bi bi-bar-chart"></i><br>
+                                统计报表
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 最近借阅记录 -->
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title mb-4">
+                        <i class="bi bi-clock-history"></i> 最近借阅记录
+                    </h5>
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>用户名</th>
+                                    <th>图书名称</th>
+                                    <th>借阅日期</th>
+                                    <th>应还日期</th>
+                                    <th>状态</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>user001</td>
+                                    <td>Java编程思想</td>
+                                    <td>2024-01-15</td>
+                                    <td>2024-02-14</td>
+                                    <td><span class="badge bg-primary">借阅中</span></td>
+                                </tr>
+                                <tr>
+                                    <td>user002</td>
+                                    <td>深入理解计算机系统</td>
+                                    <td>2024-01-14</td>
+                                    <td>2024-02-13</td>
+                                    <td><span class="badge bg-primary">借阅中</span></td>
+                                </tr>
+                                <tr>
+                                    <td>user003</td>
+                                    <td>设计模式</td>
+                                    <td>2024-01-10</td>
+                                    <td>2024-01-20</td>
+                                    <td><span class="badge bg-danger">已逾期</span></td>
+                                </tr>
+                                <tr>
+                                    <td>user004</td>
+                                    <td>算法导论</td>
+                                    <td>2024-01-08</td>
+                                    <td>2024-01-18</td>
+                                    <td><span class="badge bg-success">已归还</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>智能图书管理系统</h5>
+                    <p class="text-muted">便捷的图书借阅管理平台</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-1">
+                        <a href="#" class="me-3">关于我们</a>
+                        <a href="#" class="me-3">联系方式</a>
+                        <a href="#">帮助中心</a>
+                    </p>
+                    <p class="text-muted mb-0">Copyright © 2024 智能图书管理系统. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../js/main.js"></script>
+    <script>
+        function logout() {
+            if (confirm('确定要退出登录吗？')) {
+                localStorage.removeItem('user');
+                window.location.href = '../../index.html';
+            }
+        }
+    </script>
+</body>
+</html>
+
